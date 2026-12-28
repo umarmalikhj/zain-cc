@@ -42,7 +42,7 @@ class ProductCard extends StatelessWidget {
               Text(
                 'DEMO',
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.tertiary,
+                  color: theme.colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w700,
                 ),
               ),

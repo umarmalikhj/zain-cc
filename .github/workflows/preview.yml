@@ -1,4 +1,4 @@
-# Temporary: formats the sources and renders screenshots. Removed afterwards.
+# Temporary: formats the sources and renders screenshots. Removed afterwards (run 2).
 name: Preview
 on:
   push:

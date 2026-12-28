@@ -14,7 +14,7 @@ class CategoryTile extends StatelessWidget {
     'demo-wires': Icons.cable,
     'demo-switches': Icons.power,
     'demo-lighting': Icons.lightbulb_outline,
-    'demo-fans': Icons.mode_fan_off_outlined,
+    'demo-fans': Icons.air,
     'demo-protection': Icons.electrical_services,
     'demo-conduits': Icons.plumbing,
     'demo-appliances': Icons.water_drop_outlined,

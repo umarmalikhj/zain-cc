@@ -16,17 +16,17 @@ class StatusStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: scheme.tertiaryContainer,
+        color: scheme.secondaryContainer,
         borderRadius: BorderRadius.circular(AppSpacing.radius),
       ),
       child: Row(
         children: [
-          Icon(icon, color: scheme.onTertiaryContainer),
+          Icon(icon, color: scheme.onSecondaryContainer),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: scheme.onTertiaryContainer),
+              style: TextStyle(color: scheme.onSecondaryContainer),
             ),
           ),
         ],
