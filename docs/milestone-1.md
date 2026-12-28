@@ -39,9 +39,10 @@ local database holds caches, settings and unsent drafts.
 - **Money and quantities are integers** (paise and thousandths). Line totals
   round half up.
 - **Environments are chosen at build time** with
-  `--dart-define=APP_ENV=development|testing|production`. The default is
-  `development` and unknown names are rejected. Each environment has its own
-  database file: `zain_development`, `zain_testing` and `zain`.
+  `--dart-define=APP_ENV=development|testing|production`. Debug builds default
+  to `development`; release builds fail unless it is set. Unknown names are
+  rejected. Each environment has its own database file: `zain_development`,
+  `zain_testing` and `zain`.
 - **Migrations must never drop draft tables**, once those exist. Cached data may
   be rebuilt.
 - **Generated code** (`*.g.dart`) is not committed.
@@ -50,9 +51,8 @@ local database holds caches, settings and unsent drafts.
 
 - The app has not been launched on a device or emulator. Widget tests run it in
   a test harness.
-- CI builds a debug APK only. There is no release signing; the release build
-  type still uses debug keys.
-- A build without `APP_ENV` is a development build, including a release build.
+- There is no release signing; the release build type still uses debug keys.
+  CI keeps only the debug APK.
 - All environments share one application ID, so they cannot be installed side by
   side. Android flavours are deferred until separate Firebase projects exist.
 - The environment tests check the database name chosen, not the file that
@@ -88,6 +88,7 @@ flutter test
 flutter test test/app/environment_injection_test.dart --dart-define=APP_ENV=testing
 flutter test test/app/environment_injection_test.dart --dart-define=APP_ENV=production
 flutter build apk --debug --dart-define=APP_ENV=development
+flutter build apk --release --dart-define=APP_ENV=production
 ```
 
 The APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. GitHub

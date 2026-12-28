@@ -68,3 +68,22 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Release build without APP_ENV must fail
+        run: |
+          log="$RUNNER_TEMP/release-unset.log"
+          if flutter build apk --release >"$log" 2>&1; then
+            echo "::error title=Release guard::A release build without APP_ENV succeeded."
+            exit 1
+          fi
+          if ! grep -F "Release builds need APP_ENV" "$log"; then
+            tool/ci_step.sh "release guard (failed for another reason)" \
+              bash -c 'cat "$1"; exit 1' _ "$log"
+          fi
+          echo "::notice title=Release guard::Build without APP_ENV was rejected."
+      # Proves the guard lets a named environment through. Not uploaded: it is
+      # still signed with debug keys.
+      - name: Release build with APP_ENV
+        run: |
+          tool/ci_step.sh "flutter build apk --release" flutter build apk --release \
+            --dart-define=APP_ENV=production
+          echo "::notice title=Release build::Succeeded with APP_ENV=production."

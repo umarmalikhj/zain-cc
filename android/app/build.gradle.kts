@@ -46,3 +46,30 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// A release build must say which environment it is for, so that it cannot fall
+// back to development unnoticed. Flutter passes each --dart-define to Gradle as
+// a Base64 entry in "dart-defines". Keep the names in step with AppEnvironment.
+val appEnv: String? =
+    (project.findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.map { String(java.util.Base64.getDecoder().decode(it)) }
+        ?.firstOrNull { it.startsWith("APP_ENV=") }
+        ?.substringAfter("=")
+
+val requireReleaseEnvironment =
+    tasks.register("requireReleaseEnvironment") {
+        val selected = appEnv
+        doLast {
+            if (selected !in listOf("development", "testing", "production")) {
+                throw GradleException(
+                    "Release builds need APP_ENV. Add " +
+                        "--dart-define=APP_ENV=development, testing or production.",
+                )
+            }
+        }
+    }
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(requireReleaseEnvironment)
+}

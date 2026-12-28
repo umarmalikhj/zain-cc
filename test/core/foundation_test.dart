@@ -19,6 +19,26 @@ void main() {
     expect(() => AppEnvironment.parse('prod'), throwsArgumentError);
   });
 
+  test('only a non-release build may leave APP_ENV unset', () {
+    expect(
+      AppEnvironment.resolve(null, isRelease: false),
+      AppEnvironment.development,
+    );
+    expect(
+      () => AppEnvironment.resolve(null, isRelease: true),
+      throwsStateError,
+    );
+  });
+
+  test('a release build uses the environment it names', () {
+    for (final environment in AppEnvironment.values) {
+      expect(
+        AppEnvironment.resolve(environment.label, isRelease: true),
+        environment,
+      );
+    }
+  });
+
   test('guard returns the value or the mapped failure', () async {
     AppFailure map(Exception cause) => StorageFailure('failed', cause: cause);
 

@@ -16,7 +16,8 @@ dart run build_runner build
 flutter run --dart-define=APP_ENV=development
 ```
 
-`APP_ENV` is `development` (default), `testing` or `production`.
+`APP_ENV` is `development`, `testing` or `production`. Debug builds default to
+`development`. Release builds fail unless it is set.
 
 ## Check
 
