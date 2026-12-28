@@ -46,3 +46,15 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Drift and other generated code (built in CI and locally with build_runner)
+*.g.dart
+
+# Firebase config and secrets: never commit
+google-services.json
+GoogleService-Info.plist
+firebase_options*.dart
+*service-account*.json
+*serviceAccount*.json
+.env
+.env.*

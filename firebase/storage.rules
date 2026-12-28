@@ -1,0 +1,10 @@
+// Deny everything until file access rules are designed and tested.
+// Not deployed to any project.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
