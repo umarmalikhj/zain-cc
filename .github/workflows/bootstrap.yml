@@ -1,0 +1,45 @@
+# One-off: generates the Android project and resolves dependencies, then commits
+# the result. Removed once it has run.
+name: Bootstrap
+on:
+  push:
+    branches: [milestone-1]
+    paths: [.github/workflows/bootstrap.yml]
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+      - name: Generate Android project
+        run: |
+          tool/ci_step.sh "flutter create" flutter create --platforms=android \
+            --org com.zainelectricals --project-name zain_electricals /tmp/zain_electricals
+          cp -r /tmp/zain_electricals/android .
+          cp /tmp/zain_electricals/.gitignore /tmp/zain_electricals/.metadata .
+          grep -rl 'com.zainelectricals.zain_electricals' android \
+            | xargs sed -i 's/com\.zainelectricals\.zain_electricals/com.zainelectricals.app/g'
+          src=android/app/src/main/kotlin/com/zainelectricals
+          mv "$src/zain_electricals" "$src/app"
+          sed -i 's/android:label="zain_electricals"/android:label="Zain Electricals"/' \
+            android/app/src/main/AndroidManifest.xml
+      - name: Resolve dependencies
+        run: |
+          tool/ci_step.sh "pub add" flutter pub add \
+            flutter_riverpod go_router drift drift_flutter material_ui
+          tool/ci_step.sh "pub add dev" flutter pub add \
+            dev:drift_dev dev:build_runner dev:flutter_lints
+      - name: Commit
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add android .gitignore .metadata pubspec.yaml pubspec.lock
+          git commit -m "Generate Android project and lock dependencies" \
+            -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_014dNHjmhMGqeV6FW5oV4JZB"
+          tool/ci_step.sh "push" git push origin HEAD:milestone-1
