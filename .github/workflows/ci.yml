@@ -53,7 +53,7 @@ jobs:
       - name: Build APK
         run: >
           tool/ci_step.sh "flutter build apk" flutter build apk --debug
-          --dart-define=APP_ENV=development
+          --dart-define=APP_ENV=development --dart-define=DEMO_DATA=true
       - name: Report APK identity
         run: |
           apk=build/app/outputs/flutter-apk/app-debug.apk
@@ -64,7 +64,7 @@ jobs:
           echo "::notice title=APK::$(du -h "$apk" | cut -f1) ${identity}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: zain-electricals-debug-apk
+          name: zain-electricals-debug-apk-demo-data
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30

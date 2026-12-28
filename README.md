@@ -29,6 +29,10 @@ flutter test
 flutter build apk --debug
 ```
 
+To see the screens with invented sample content, add
+`--dart-define=DEMO_DATA=true`. It works only in non-release development
+builds. The APK built by CI has it switched on.
+
 GitHub Actions runs these on every push and keeps the debug APK for 30 days.
 
 ## Layout

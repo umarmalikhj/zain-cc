@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/dashboard/presentation/home_page.dart';
 import '../features/settings/presentation/more_page.dart';
-import '../shared/widgets/brand_wordmark.dart';
 import '../shared/widgets/placeholder_page.dart';
 import 'app_shell.dart';
 
@@ -26,10 +26,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => const PlaceholderPage(
-                  title: BrandWordmark(),
-                  message: 'The home screen is not built yet.',
-                ),
+                builder: (context, state) =>
+                    HomePage(onOpenProducts: () => context.go(AppRoutes.products)),
               ),
             ],
           ),
@@ -37,8 +35,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.products,
-                builder: (context, state) => const PlaceholderPage.named(
-                  'Products',
+                builder: (context, state) => const PlaceholderPage(
+                  title: 'Products',
                   message: 'The product catalogue is not built yet.',
                 ),
               ),
@@ -48,8 +46,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.quotes,
-                builder: (context, state) => const PlaceholderPage.named(
-                  'Quotes',
+                builder: (context, state) => const PlaceholderPage(
+                  title: 'Quotes',
                   message: 'Quotations are not built yet.',
                 ),
               ),

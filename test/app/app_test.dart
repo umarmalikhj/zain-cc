@@ -8,6 +8,7 @@ import 'package:zain_electricals/core/database/app_database.dart';
 import 'package:zain_electricals/core/errors/result.dart';
 import 'package:zain_electricals/features/settings/domain/theme_preference.dart';
 import 'package:zain_electricals/features/settings/presentation/theme_controller.dart';
+import 'package:zain_electricals/shared/widgets/brand_logo.dart';
 
 class _MemoryThemeRepository implements ThemePreferenceRepository {
   ThemePreference saved = ThemePreference.light;
@@ -43,7 +44,7 @@ void main() {
   testWidgets('launches on the home screen', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Zain Electricals'), findsOneWidget);
+    expect(find.byType(BrandLogo), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
@@ -54,7 +55,7 @@ void main() {
       ('Products', 'The product catalogue is not built yet.'),
       ('Quotes', 'Quotations are not built yet.'),
       ('More', 'Local database'),
-      ('Home', 'The home screen is not built yet.'),
+      ('Home', 'No categories yet'),
     ]) {
       await tester.tap(
         find.descendant(
