@@ -26,8 +26,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) =>
-                    HomePage(onOpenProducts: () => context.go(AppRoutes.products)),
+                builder: (context, state) => HomePage(
+                  onOpenProducts: () => context.go(AppRoutes.products),
+                ),
               ),
             ],
           ),

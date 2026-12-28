@@ -13,8 +13,7 @@ bool demoDataAllowed({
   required bool requested,
   required bool isRelease,
   required AppEnvironment environment,
-}) =>
-    requested && !isRelease && environment == AppEnvironment.development;
+}) => requested && !isRelease && environment == AppEnvironment.development;
 
 final demoDataEnabledProvider = Provider<bool>(
   (ref) => demoDataAllowed(

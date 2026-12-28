@@ -26,8 +26,7 @@ class CategoryGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns =
-            ((constraints.maxWidth + AppSpacing.sm) /
-                    (minimum + AppSpacing.sm))
+            ((constraints.maxWidth + AppSpacing.sm) / (minimum + AppSpacing.sm))
                 .floor()
                 .clamp(2, 6);
         // Rounded down so that rounding errors cannot push a tile to a new row.
