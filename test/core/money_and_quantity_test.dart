@@ -12,9 +12,8 @@ void main() {
   });
 
   test('line total multiplies price by thousandths', () {
-    final total = Quantity.fromThousandths(2500).lineTotal(
-      const Money.fromPaise(1999),
-    );
+    final total = Quantity.fromThousandths(2500)
+        .lineTotal(const Money.fromPaise(1999));
 
     expect(total, const Money.fromPaise(4998));
   });
@@ -30,9 +29,8 @@ void main() {
   });
 
   test('line total stays exact past the 64-bit intermediate limit', () {
-    final total = Quantity.fromThousandths(10000000).lineTotal(
-      const Money.fromPaise(1000000000000),
-    );
+    final total = Quantity.fromThousandths(10000000)
+        .lineTotal(const Money.fromPaise(1000000000000));
 
     expect(total, const Money.fromPaise(10000000000000000));
   });

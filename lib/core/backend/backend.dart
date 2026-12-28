@@ -25,6 +25,4 @@ final class UnconfiguredBackend implements Backend {
       const Err(NotConfiguredFailure('The backend is not set up yet.'));
 }
 
-final backendProvider = Provider<Backend>(
-  (ref) => const UnconfiguredBackend(),
-);
+final backendProvider = Provider<Backend>((ref) => const UnconfiguredBackend());

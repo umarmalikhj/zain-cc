@@ -36,10 +36,7 @@ class MorePage extends ConsumerWidget {
                 value: ThemePreference.system,
                 label: Text('System'),
               ),
-              ButtonSegment(
-                value: ThemePreference.light,
-                label: Text('Light'),
-              ),
+              ButtonSegment(value: ThemePreference.light, label: Text('Light')),
               ButtonSegment(value: ThemePreference.dark, label: Text('Dark')),
             ],
             selected: {preference},

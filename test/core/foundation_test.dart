@@ -31,7 +31,11 @@ void main() {
     expect(ok, isA<Ok<int>>().having((r) => r.value, 'value', 1));
     expect(
       err,
-      isA<Err<int>>().having((r) => r.failure, 'failure', isA<StorageFailure>()),
+      isA<Err<int>>().having(
+        (r) => r.failure,
+        'failure',
+        isA<StorageFailure>(),
+      ),
     );
   });
 
