@@ -41,6 +41,15 @@ jobs:
         run: |
           tool/ci_step.sh "flutter test" flutter test --reporter expanded | tee "$RUNNER_TEMP/test.log"
           echo "::notice title=Tests::$(grep -v '^$' "$RUNNER_TEMP/test.log" | tail -n 1)"
+      # The test run above covers the default; these cover an explicit choice.
+      - name: Test build-time environment selection
+        run: |
+          for env in testing production; do
+            tool/ci_step.sh "APP_ENV=$env test" flutter test \
+              test/app/environment_injection_test.dart \
+              --dart-define=APP_ENV="$env" --reporter expanded | tee "$RUNNER_TEMP/env.log"
+            echo "::notice title=Tests with APP_ENV=$env::$(grep -v '^$' "$RUNNER_TEMP/env.log" | tail -n 1)"
+          done
       - name: Build APK
         run: >
           tool/ci_step.sh "flutter build apk" flutter build apk --debug

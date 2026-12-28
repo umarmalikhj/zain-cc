@@ -7,7 +7,8 @@ Android inventory and quotation app for a family electrical retail business.
 
 ## Run
 
-Needs Flutter 3.50.4, the Android SDK and Java 17.
+Needs Flutter 3.50.4 (the version pinned in
+[CI](.github/workflows/ci.yml)), the Android SDK and Java 17.
 
 ```sh
 flutter pub get
